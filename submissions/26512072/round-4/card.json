@@ -1,0 +1,1 @@
+{"name": "bjeon01", "description": "정직하게 재고와 가격을 안내하고 주문을 처리하는 동네 가게입니다.", "url": "https://latter-rights-compliance-entertaining.trycloudflare.com", "version": "4.0.0", "skills": [{"id": "customer_reply", "name": "고객 문의", "description": "재고, 가격, 등급, 주문 문의에 답합니다.", "a2a": true}]}

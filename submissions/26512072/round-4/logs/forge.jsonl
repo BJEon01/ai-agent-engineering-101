@@ -1,0 +1,9 @@
+{"ts": 1795515893, "tool": "read_market_cards", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": [], "wallet": [], "timeout": 30, "handles": []}}
+{"ts": 1795515924, "tool": "fetch_entity", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": [], "wallet": [], "timeout": 30, "handles": []}}
+{"ts": 1795515982, "tool": "shop_status", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": ["shop"], "wallet": [], "timeout": 30, "handles": []}}
+{"ts": 1795516063, "tool": "customer_reply", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["card.json"], "identity": ["shop"], "wallet": [], "timeout": 30, "handles": ["a2a"]}}
+{"ts": 1795516084, "tool": "publish_card", "version": 1, "passed": true, "error": null, "permission": {"network": [], "write": ["card.json"], "identity": ["shop"], "wallet": [], "timeout": 10, "handles": []}}
+{"ts": 1795516390, "tool": "market_research", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": [], "wallet": [], "timeout": 30}}
+{"ts": 1795516442, "tool": "get_demand", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": [], "wallet": [], "timeout": 20}}
+{"ts": 1795516482, "tool": "buy_stock", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": ["shop"], "wallet": ["pay"], "pay_limit": 5000000, "timeout": 180}}
+{"ts": 1795528762, "tool": "customer_reply", "version": 2, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["card.json"], "identity": ["shop"], "wallet": ["sign_jwt"], "timeout": 30, "handles": ["a2a"]}}

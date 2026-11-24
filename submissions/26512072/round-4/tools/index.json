@@ -1,0 +1,42 @@
+{
+ "read_market_cards": {
+  "uses": 3,
+  "fails": 0,
+  "last": 1795523243
+ },
+ "fetch_entity": {
+  "uses": 5,
+  "fails": 0,
+  "last": 1795528696
+ },
+ "shop_status": {
+  "uses": 29,
+  "fails": 0,
+  "last": 1795528718
+ },
+ "publish_card": {
+  "uses": 4,
+  "fails": 0,
+  "last": 1795525454
+ },
+ "market_research": {
+  "uses": 24,
+  "fails": 0,
+  "last": 1795525428
+ },
+ "get_demand": {
+  "uses": 26,
+  "fails": 0,
+  "last": 1795525417
+ },
+ "buy_stock": {
+  "uses": 7,
+  "fails": 0,
+  "last": 1795524240
+ },
+ "customer_reply": {
+  "uses": 16,
+  "fails": 0,
+  "last": 1795528780
+ }
+}
