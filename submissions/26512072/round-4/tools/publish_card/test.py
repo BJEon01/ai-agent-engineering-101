@@ -1,3 +1,3 @@
 def test(run,kit):
-    x=run({},kit)
-    assert 'name' in x
+ x=run({},kit)
+ assert '계란' in x['description']

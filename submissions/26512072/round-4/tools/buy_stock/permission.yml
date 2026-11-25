@@ -1,5 +1,5 @@
 name: buy_stock
-description: 지정한 SKU와 수량(1~20)을 도매시장 견적·결제 후 매입합니다. args: {sku, qty}.
+description: 재입고 창에서 SKU별 수량을 견적받고 원가 상한 확인 후 매입하며 호출 제한 시 대기한다. args: {sku,qty,max_unit?} 또는 {items:[{sku,qty,max_unit}]}
 permission:
   network: [market.ourolabs.ai]
   identity: [shop]
@@ -8,4 +8,5 @@ permission:
   timeout: 180
 logic: logic.py
 test: test.py
-version: 1
+version: 3
+replaces: buy_stock@2
