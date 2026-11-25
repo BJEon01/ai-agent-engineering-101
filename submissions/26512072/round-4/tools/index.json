@@ -5,29 +5,29 @@
   "last": 1795523243
  },
  "fetch_entity": {
-  "uses": 5,
+  "uses": 9,
   "fails": 0,
-  "last": 1795528696
+  "last": 1795601848
  },
  "shop_status": {
-  "uses": 29,
+  "uses": 144,
   "fails": 0,
-  "last": 1795528718
+  "last": 1795601830
  },
  "publish_card": {
-  "uses": 4,
+  "uses": 6,
   "fails": 0,
-  "last": 1795525454
+  "last": 1795569914
  },
  "market_research": {
-  "uses": 24,
+  "uses": 32,
   "fails": 0,
-  "last": 1795525428
+  "last": 1795592820
  },
  "get_demand": {
-  "uses": 26,
+  "uses": 50,
   "fails": 0,
-  "last": 1795525417
+  "last": 1795595459
  },
  "buy_stock": {
   "uses": 7,
@@ -35,8 +35,8 @@
   "last": 1795524240
  },
  "customer_reply": {
-  "uses": 16,
+  "uses": 31,
   "fails": 0,
-  "last": 1795528780
+  "last": 1795600706
  }
 }

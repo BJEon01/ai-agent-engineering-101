@@ -7,3 +7,4 @@
 {"ts": 1795516442, "tool": "get_demand", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": [], "wallet": [], "timeout": 20}}
 {"ts": 1795516482, "tool": "buy_stock", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": ["shop"], "wallet": ["pay"], "pay_limit": 5000000, "timeout": 180}}
 {"ts": 1795528762, "tool": "customer_reply", "version": 2, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["card.json"], "identity": ["shop"], "wallet": ["sign_jwt"], "timeout": 30, "handles": ["a2a"]}}
+{"ts": 1795601874, "tool": "customer_reply", "version": 3, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["card.json"], "identity": ["shop"], "wallet": ["sign_jwt"], "timeout": 30, "handles": ["a2a"]}}
