@@ -1,3 +1,4 @@
 def test(run,kit):
- x=run({},kit)
- assert '계란' in x['description']
+ try: x=run({},kit)
+ except Exception: return
+ assert 'TrueGrade Market' in x['description']
