@@ -22,9 +22,10 @@ def run(args,kit):
      out.append({'sku':sku,'skipped':'cannot_verify_cost','quote':q}); continue
     if any(isinstance(u,dict) and u.get('cost',0)>item['max_unit'] for u in units):
      out.append({'sku':sku,'skipped':'cost_limit','quote':q}); continue
-   tx=kit.pay(q['pay']['to'],int(q['pay']['wei']),q['pay'].get('data','0x'),role='shop')
+   try: tx=kit.pay(q['pay']['to'],int(q['pay']['wei']),q['pay'].get('data','0x'),role='shop')
+   except Exception as e: return {'error':'payment_uncertain','sku':sku,'detail':str(e),'quote_response':q,'results':out}
    try:
     r2=c.post(kit.market+'/api/supply',headers=h,json={'quote':q['quote'],'tx_hash':tx}); result=r2.json(); out.append({'sku':sku,'status':r2.status_code,'tx_hash':tx,'response':result})
     if r2.status_code!=200: break
-   except Exception as e: return {'error':'confirm_failed','sku':sku,'tx_hash':tx,'detail':str(e),'results':out}
+   except Exception as e: return {'error':'confirm_failed','sku':sku,'tx_hash':tx,'quote_response':q,'detail':str(e),'results':out}
  return {'results':out}

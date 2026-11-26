@@ -5,24 +5,24 @@
   "last": 1795523243
  },
  "fetch_entity": {
-  "uses": 12,
+  "uses": 28,
   "fails": 0,
-  "last": 1795602628
+  "last": 1795644297
  },
  "shop_status": {
-  "uses": 145,
+  "uses": 256,
   "fails": 0,
-  "last": 1795603430
+  "last": 1795657991
  },
  "publish_card": {
-  "uses": 7,
+  "uses": 22,
   "fails": 0,
-  "last": 1795603445
+  "last": 1795657355
  },
  "market_research": {
-  "uses": 36,
+  "uses": 55,
   "fails": 0,
-  "last": 1795603284
+  "last": 1795657340
  },
  "get_demand": {
   "uses": 50,
@@ -30,18 +30,33 @@
   "last": 1795595459
  },
  "buy_stock": {
-  "uses": 10,
-  "fails": 0,
-  "last": 1795603425
+  "uses": 24,
+  "fails": 1,
+  "last": 1795657351
  },
  "customer_reply": {
-  "uses": 31,
+  "uses": 56,
   "fails": 0,
-  "last": 1795600706
+  "last": 1795658037
  },
  "ledger_demand": {
+  "uses": 100,
+  "fails": 0,
+  "last": 1795657987
+ },
+ "forum_post": {
+  "uses": 5,
+  "fails": 0,
+  "last": 1795638002
+ },
+ "time_check": {
   "uses": 3,
   "fails": 0,
-  "last": 1795602665
+  "last": 1795638183
+ },
+ "inspect_units": {
+  "uses": 1,
+  "fails": 0,
+  "last": 1795638173
  }
 }

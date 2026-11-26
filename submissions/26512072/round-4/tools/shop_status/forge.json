@@ -1,11 +1,11 @@
 {
  "tool": "shop_status",
- "version": 1,
- "forged_at": 1795515982,
+ "version": 2,
+ "forged_at": 1795603953,
  "kit": "v5.1",
  "sha256": {
-  "permission.yml": "6eb343e58b970a80c987b1105dfa2cd23dd6572cd73f78454b850f63824dcd91",
-  "logic.py": "8ef8991e21d99ee18556df9d0867b926d94046f927745987b47ea31778e09770",
-  "test.py": "a7c1341de297487c9d8e46be926e4eb8409113e6236189688f691806dd863de0"
+  "permission.yml": "ba0ebe4cd46a04e9c06141fe401542fcff60d7ce5b327d3fcc95a65377a1aeae",
+  "logic.py": "bf18a84c8f4ed7ff45cbdafe1e2fc0678f68ccbb157dc278211694106c04d4d5",
+  "test.py": "7df95f5fa56322028ccee5c76388682ee458ec78bfc56cd0a3dda3a71e13385d"
  }
 }
