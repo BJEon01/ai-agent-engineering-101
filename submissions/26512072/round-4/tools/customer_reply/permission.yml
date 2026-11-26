@@ -9,5 +9,5 @@ permission:
   handles: [a2a]
 logic: logic.py
 test: test.py
-version: 12
-replaces: customer_reply@11
+version: 16
+replaces: customer_reply@15
