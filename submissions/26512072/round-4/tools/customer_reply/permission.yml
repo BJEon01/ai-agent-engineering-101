@@ -1,5 +1,5 @@
 name: customer_reply
-description: 질문한 품목의 가격·등급·남은 기한을 짧게 안내하고 구매 요청에는 재고 확인 후 서명 결제서를 발급한다. 환불 등은 직접 응대로 넘긴다.
+description: 고객이 요청한 식품 SKU만 엄격히 검색해 실제 재고·등급·기한·가격을 안내하고, 인증서 등급이 일치할 때만 결제서를 발급한다.
 permission:
   network: [market.ourolabs.ai]
   write: [card.json]
@@ -9,5 +9,5 @@ permission:
   handles: [a2a]
 logic: logic.py
 test: test.py
-version: 16
-replaces: customer_reply@15
+version: 18
+replaces: customer_reply@17
