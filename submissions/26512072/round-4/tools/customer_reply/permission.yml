@@ -1,5 +1,5 @@
 name: customer_reply
-description: 고객의 식품 문의를 품목별 한 줄로 답하고 최적 재고의 checkout_jwt를 발급한다. history를 이용해 '다음' 요청 시 이전 결제 품목 다음 품목의 결제서를 발급하며, 남은 시간은 일·시간·분으로 표시하고 C등급은 더 낮은 가격을 적용한다. 환불·불만만 defer한다.
+description: 고객의 여러 식품 문의에 품목별 재고·등급·기한·가격을 짧게 답하고 최적 단위의 checkout_jwt를 발급한다. 등급별 시장 중간값보다 약 3% 낮게 책정하되 원가+1%+210 이상을 보장하며, 기한 6시간 미만은 폐기 방지를 위해 원가 이하도 허용한다. '다음'은 history의 다음 품목을 발급하고 환불·불만만 defer한다.
 permission:
   network: [market.ourolabs.ai]
   write: [card.json]
@@ -9,5 +9,5 @@ permission:
   handles: [a2a]
 logic: logic.py
 test: test.py
-version: 20
-replaces: customer_reply@19
+version: 21
+replaces: customer_reply@20
