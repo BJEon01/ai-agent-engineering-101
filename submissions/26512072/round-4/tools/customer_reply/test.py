@@ -1,4 +1,6 @@
 def test(run,kit):
-    assert run({'text':'환불 요청'},kit)=={'defer':True}
-    assert isinstance(run({'text':'계란 B등급'},kit),dict)
-    assert isinstance(run({'text':'다음','history':'계란 결제서입니다 checkout_jwt 취나물 결제서입니다'},kit),dict)
+ assert run({'text':'환불 요청'},kit)=={'defer':True}
+ r=run({'text':'계란 20구랑 취나물 주세요'},kit)
+ assert isinstance(r,dict) and 'checkout_jwt' in r.get('data',{})
+ assert '생수' not in r.get('reply','').split('결제서입니다')[0]
+ assert run({'text':'쌀 5kg 있어요?'},kit).get('state')=='input_required'
