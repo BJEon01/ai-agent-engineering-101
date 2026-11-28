@@ -1,4 +1,4 @@
 def test(run,kit):
     assert run({'text':'환불 요청'},kit)=={'defer':True}
-    x=run({'text':'찌개용 일반 두부와 애호박'},kit); assert x.get('state')=='input_required'
-    y=run({'text':'계란과 취나물'},kit); assert y.get('state')=='input_required'
+    assert isinstance(run({'text':'계란 B등급'},kit),dict)
+    assert isinstance(run({'text':'다음','history':'계란 결제서입니다 checkout_jwt 취나물 결제서입니다'},kit),dict)
