@@ -1,4 +1,4 @@
 def test(run,kit):
- try: x=run({},kit)
- except Exception: return
+ x=run({},kit)
  assert 'TrueGrade Market' in x['description']
+ assert x['version']=='4.2.0'
