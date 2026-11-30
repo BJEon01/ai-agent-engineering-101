@@ -1,5 +1,5 @@
 name: customer_reply
-description: 고객 문의에 재고·등급·기한·가격과 서명 결제서를 답합니다. 다음 요청은 history의 them에서 고객 요청을 찾고 you 항목의 data.checkout_jwt 개수로 다음 결제서를 발급합니다. args: {text,history?}
+description: 고객 문의에 재고·등급·기한·SKU 시장 중앙값의 98% 가격과 결제서를 답합니다. 7일 초과 또는 무기한 상품만 원가 하한을 적용합니다. args: {text,history?}
 permission:
   network: [market.ourolabs.ai]
   write: [card.json]
@@ -10,5 +10,5 @@ permission:
   handles: [a2a]
 logic: logic.py
 test: test.py
-version: 33
-replaces: customer_reply@32
+version: 38
+replaces: customer_reply@37

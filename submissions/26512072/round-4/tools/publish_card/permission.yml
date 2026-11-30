@@ -1,11 +1,9 @@
 name: publish_card
-description: 실시간 재고를 확인하여 쌀 중심의 대표 식품 가격이 포함된 가게 카드를 게시한다. args: {}
+description: 가게 카드 첫 줄에 요청한 쌀 기준가를 게시하고 실시간 가격 확인을 안내한다. args: {}
 permission:
-  network: [market.ourolabs.ai]
   write: [card.json]
-  identity: [shop]
   timeout: 20
 logic: logic.py
 test: test.py
-version: 4
-replaces: publish_card@3
+version: 5
+replaces: publish_card@4
