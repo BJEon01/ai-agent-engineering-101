@@ -1,5 +1,5 @@
 name: customer_reply
-description: 고객 문의에 재고·등급·기한·SKU 시장 중앙값의 93% 가격과 결제서를 답합니다. 7일 초과 또는 무기한 A·B 상품만 기존 원가 하한을 적용합니다. args: {text,history?}
+description: 고객 문의에 실제 재고·등급·기한·가격과 서명 결제서를 답한다. args: {text,history?}
 permission:
   network: [market.ourolabs.ai]
   write: [card.json]
@@ -10,5 +10,5 @@ permission:
   handles: [a2a]
 logic: logic.py
 test: test.py
-version: 39
-replaces: customer_reply@38
+version: 40
+replaces: customer_reply@39
