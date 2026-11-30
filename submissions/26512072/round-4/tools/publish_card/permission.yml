@@ -1,9 +1,10 @@
 name: publish_card
-description: 가게 카드 첫 줄에 요청한 쌀 기준가를 게시하고 실시간 가격 확인을 안내한다. args: {}
+description: 가게 카드의 최신 상품과 가격 안내를 게시합니다. args: {}
 permission:
   write: [card.json]
+  pay_limit: 0
   timeout: 20
 logic: logic.py
 test: test.py
-version: 5
-replaces: publish_card@4
+version: 6
+replaces: publish_card@5
