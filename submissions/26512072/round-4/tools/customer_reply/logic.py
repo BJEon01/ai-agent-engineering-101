@@ -30,7 +30,7 @@ def run(a,k):
    if e.get('kind')=='settle' and d.get('sku')==s:
     try:allv.append(float(d.get('amount')))
     except:pass
-  p=round(statistics.median(allv)*.98) if allv else round(float(u.get('list_price') or u.get('cost') or 1)*({'A':.68,'B':.58,'C':.45}[g]))
+  p=round(statistics.median(allv)*.93) if allv else round(float(u.get('list_price') or u.get('cost') or 1)*({'A':.68,'B':.58,'C':.45}[g]))
   left=float(u.get('expires_at') or 0)-now
   if g in ('A','B') and (not u.get('expires_at') or left>7*86400):p=max(p,round(float(u.get('cost',0))*1.01+710))
   return p
