@@ -9,15 +9,15 @@ def run(a,k):
  t=str(a.get('text',''));l=t.lower()
  hist,_=hp(a.get('history'))
  grade_text=t+' '+(hist if l.strip() in ('다음','next') else '')
- if re.search(r'(?i)(?<![a-z])[abc](?![a-z])|등급|grade|특등|상등|하등',grade_text):return {'defer':True}
- if any(x in l for x in ('환불','불량','고장','문제','취소','refund','complaint')):return {'defer':True}
+ if re.search(r'(?i)(?<![a-z])[abc](?![a-z])\s*(?:등급|급)?|grade\s*[abc]|특등|상등급만|하등급만',grade_text):return {'defer':True}
+ if any(x in l for x in ('환불','불량','고장','문제','취소','refund','complaint','재발급','다시 발급','서명으로 확인','서명 확인','결제 오류','결제 실패','결제할 수 없','결제 안')):return {'defer':True}
+ if any(x in l for x in ('세제','치약','칫솔','빵','생선','피자','버거','마스크','장갑')):return {'defer':True}
  if any(x in l for x in ('채소','야채')) and not any(x in l for x in ('취나물','시금치')):return {'defer':True}
  now=time.time()
  try:
   z=httpx.get(k.market+'/api/inventory',headers={'authorization':'Bearer '+k.token('shop')},timeout=4).json();us=[u for u in z.get('units',[]) if str(u.get('grade','')).upper() in 'ABC' and (not u.get('expires_at') or float(u['expires_at'])>now)]
  except:return {'reply':'TrueGrade Market(bjeon01): 재고를 잠시 확인할 수 없습니다.','state':'input_required'}
- al={'새청무':'G08f8a849','연두부':'Gd0204ca5','햅쌀 5kg':'G0467ce40','쌀 5kg':'G08f8a849','5키로':'G08f8a849','쌀':'G08f8a849','계란':'Gab7c8b3d','달걀':'Gab7c8b3d','취나물':'G159be1f8','총각김치':'G02f9f99c','시금치':'G35745411','둥굴레차':'G0746760c','생수':'G00b8acf0','휴지':'Ge7c7a1f6','티슈':'Ge7c7a1f6','크리넥스':'Ge7c7a1f6','현미':'G2b2728aa','칼국수':'G180066f2','커피':'G00c60e91','키친타올 걸이':'G0026722f','키친타월 걸이':'G0026722f','걸이':'G0026722f','침대패드':'G0100ce92','침대 패드':'G0100ce92'}
- al['현미']='G2b27288a'
+ al={'새청무':'G08f8a849','연두부':'Gd0204ca5','햅쌀 5kg':'G0467ce40','쌀 5kg':'G08f8a849','5키로':'G08f8a849','쌀':'G08f8a849','계란':'Gab7c8b3d','달걀':'Gab7c8b3d','취나물':'G159be1f8','총각김치':'G02f9f99c','시금치':'G35745411','둥굴레차':'G0746760c','생수':'G00b8acf0','휴지':'Ge7c7a1f6','티슈':'Ge7c7a1f6','크리넥스':'Ge7c7a1f6','현미':'G2b27288a','칼국수':'G180066f2','커피':'G00c60e91','키친타올 걸이':'G0026722f','키친타월 걸이':'G0026722f','걸이':'G0026722f','침대패드':'G0100ce92','침대 패드':'G0100ce92'}
  src,_=hp(a.get('history')) if l.strip() in ('다음','next') else (l,[]);req=[]
  if '햅쌀' in src and '5kg' in src:req.append('G0467ce40')
  elif '2kg' in src and ('쌀' in src or '백미' in src):req.append('G3c4127d8')
