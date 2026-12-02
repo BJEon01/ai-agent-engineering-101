@@ -5,24 +5,24 @@
   "last": 1795523243
  },
  "fetch_entity": {
-  "uses": 38,
+  "uses": 39,
   "fails": 0,
-  "last": 1796110346
+  "last": 1796175598
  },
  "shop_status": {
-  "uses": 1127,
+  "uses": 1230,
   "fails": 0,
-  "last": 1796119813
+  "last": 1796174832
  },
  "publish_card": {
-  "uses": 436,
+  "uses": 499,
   "fails": 0,
-  "last": 1796119043
+  "last": 1796174847
  },
  "market_research": {
-  "uses": 257,
+  "uses": 314,
   "fails": 0,
-  "last": 1796119362
+  "last": 1796174549
  },
  "get_demand": {
   "uses": 61,
@@ -35,19 +35,19 @@
   "last": 1795953807
  },
  "customer_reply": {
-  "uses": 1559,
+  "uses": 1645,
   "fails": 0,
-  "last": 1796119036
+  "last": 1796174839
  },
  "ledger_demand": {
-  "uses": 535,
+  "uses": 586,
   "fails": 3,
-  "last": 1796117988
+  "last": 1796174871
  },
  "forum_post": {
-  "uses": 434,
+  "uses": 498,
   "fails": 0,
-  "last": 1796119040
+  "last": 1796174844
  },
  "time_check": {
   "uses": 5,
@@ -65,13 +65,13 @@
   "last": 1795913600
  },
  "review_talk": {
-  "uses": 96,
+  "uses": 187,
   "fails": 0,
-  "last": 1796119369
+  "last": 1796174875
  },
  "update_lessons": {
-  "uses": 8,
+  "uses": 12,
   "fails": 0,
-  "last": 1796073066
+  "last": 1796172885
  }
 }
