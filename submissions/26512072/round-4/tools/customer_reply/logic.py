@@ -1,46 +1,32 @@
-import httpx,re,time,uuid,statistics
+import httpx,re,time,uuid
 
 def run(a,k):
- t=str(a.get('text',''));h=a.get('history') or [];hist=' '.join(str(x.get('them','')) for x in h if isinstance(x,dict)) if isinstance(h,list) else str(h);nxt=t.strip().lower() in ('다음','next');src=(hist if nxt else t).lower()
- if any(x in t.lower() for x in ('환불','불량','고장','취소','refund','complaint','불만')):return {'defer':True}
- if any(x in t for x in ('재발급','다시 발급','서명 확인','서명으로 확인','결제 오류','결제 실패','결제할 수 없','결제 안')):src=(hist+' '+t).lower()
- gs={x.upper() for x in re.findall(r'(?i)(?<![a-z])([abc])(?![a-z])',src)}
- reject={x.upper() for x in re.findall(r'(?i)(?<![a-z])([abc])(?![a-z])\s*(?:등급|급)?\s*(?:은|는)?\s*(?:싫|안\s*[사삽]|제외)',src)}
- if re.search(r'(?i)c\s*(?:등급|급)?\s*(?:이거나|거나).*?(?:안\s*[사삽]|싫|제외)',src):reject.add('C')
- gs-=reject
- if reject and not gs:gs=set('ABC')-reject
+ t=str(a.get('text','')); low=t.lower()
+ if any(x in low for x in ['환불','불량','고장','취소','refund','complaint','불만']): return {'defer':True}
  try:
-  now=time.time();z=httpx.get(k.market+'/api/inventory',headers={'authorization':'Bearer '+k.token('shop')},timeout=4).json();us=[u for u in z.get('units',[]) if str(u.get('grade','')).upper() in ('A','B','C') and (not u.get('expires_at') or float(u['expires_at'])>now)]
- except:return {'reply':'TrueGrade Market(bjeon01): 재고를 잠시 확인할 수 없습니다.','state':'input_required'}
- al={'새청무':'G08f8a849','연두부':'Gd0204ca5','햅쌀 5kg':'G0467ce40','쌀 5kg':'G08f8a849','쌀':'G08f8a849','계란':'Gab7c8b3d','달걀':'Gab7c8b3d','취나물':'G159be1f8','총각김치':'G02f9f99c','시금치':'G35745411','둥굴레차':'G0746760c','생수':'G00b8acf0','휴지':'Ge7c7a1f6','티슈':'Ge7c7a1f6','크리넥스':'Ge7c7a1f6','현미':'G2b27288a','칼국수':'G180066f2','커피':'G00c60e91','키친타올 걸이':'G0026722f','키친타월 걸이':'G0026722f','걸이':'G0026722f','침대패드':'G0100ce92','침대 패드':'G0100ce92'};req=[]
- if ('햅쌀' in src or '씻어나온' in src) and ('5kg' in src or '5 kg' in src):req.append('G0467ce40')
- elif '2kg' in src and ('쌀' in src or '백미' in src):req.append('G3c4127d8')
- elif '쌀' in src:req.append('G08f8a849')
- if re.search(r'(?<![가-힣])물(?![가-힣])',src):req.append('G00b8acf0')
- for m in re.finditer('|'.join(map(re.escape,sorted(al,key=len,reverse=True))),src):
-  if al[m.group()] not in req and not (m.group() in ('쌀','쌀 5kg') and any(x in req for x in ('G0467ce40','G3c4127d8'))):req.append(al[m.group()])
- try:
-  q=httpx.get(k.market+'/api/ledger?after=-500',headers={'authorization':'Bearer '+k.token('shop')},timeout=4).json();rows=q if isinstance(q,list) else q.get('entries',q.get('ledger',[]))
- except:rows=[]
- got=[];lines=[]
- for s in req:
-  q=[u for u in us if u.get('sku')==s and (not gs or str(u.get('grade')).upper() in gs) and str(u.get('grade')).upper() not in reject]
-  if not q:continue
-  u=sorted(q,key=lambda x:({'A':0,'B':1,'C':2}[str(x.get('grade')).upper()],float(x.get('expires_at') or 1e20)))[0];g=str(u['grade']).upper();vals=[]
-  for e in rows:
-   d=e.get('data') or {}
-   if e.get('kind')=='settle' and d.get('sku')==s:
-    try:vals.append(float(d.get('amount')))
-    except:pass
-  p=round(statistics.median(vals)*.93) if vals else round(float(u.get('list_price') or u.get('cost') or 1)*({'A':.68,'B':.58,'C':.45}[g]))
-  if g in ('A','B') and (not u.get('expires_at') or float(u['expires_at'])-now>7*86400):p=max(p,round(float(u.get('cost',0))*1.01+710))
-  if u.get('expires_at'):
-   mins=max(1,int((float(u['expires_at'])-now)/60));rem=f'약 {mins//1440}일 남음' if mins>=1440 else f'약 {mins//60}시간 남음' if mins>=60 else f'약 {mins}분 남음'
-  else:rem='유통기한 없음'
-  lines.append(f"{u.get('name',s)} — {g}등급, {rem}, {p:,}원");got.append((s,u,p,g))
- if not got:return {'reply':'TrueGrade Market(bjeon01): 요청하신 상품 또는 등급은 현재 재고가 없습니다.','state':'input_required'}
- prefix='TrueGrade Market(bjeon01): '+'\n'.join(lines)+(' 일부 요청 상품은 해당 등급 재고가 없습니다.' if len(got)<len(req) else '')
- if re.search(r'(?:결제서|결제.*서).*?(?:보내지|발급.*하지|발급하지|주지)',t):return {'reply':prefix,'state':'input_required'}
- you=[x for x in h if isinstance(x,dict) and 'you' in x] if isinstance(h,list) else [];i=min(sum(1 for x in you if isinstance(x.get('data'),dict) and x['data'].get('checkout_jwt')),len(got)-1) if nxt else 0;s,u,p,g=got[i]
- pay={'id':'checkout-'+uuid.uuid4().hex,'shop':k.name,'shop_url':k.shop_url,'item':s,'price':p,'task':'customer-'+uuid.uuid4().hex,'currency':'credits','iat':int(now),'unit':u.get('unit'),'cert':u.get('cert'),'claim':g,'warranty_hours':0}
- return {'reply':prefix+'\n'+str(u.get('name',s))+' 1개 결제서입니다.','data':{'checkout_jwt':k.sign_jwt(pay,'shop')},'state':'input_required'}
+  inv=httpx.get(k.market+'/api/inventory',headers={'authorization':'Bearer '+k.token('shop')},timeout=5).json()
+  units=[u for u in inv.get('units',[]) if str(u.get('grade','')).upper() in 'ABC' and (not u.get('expires_at') or float(u['expires_at'])>time.time())]
+ except Exception:
+  return {'reply':'TrueGrade Market(bjeon01): 재고를 잠시 확인할 수 없습니다.','state':'input_required'}
+ maps={'생삼겹살':'G6e208aec','삼겹살':'G6e208aec','유기농 허브차':'G11a4a7fe','허브차':'G11a4a7fe','둥굴레차':'G0746760c','커피':'G00c60e91','쌀 2kg':'G3c4127d8','햅쌀 5kg':'G0467ce40','쌀 5kg':'G08f8a849','침대패드':'G0100ce92','키친타올 걸이':'G0026722f','티슈':'Ge7c7a1f6','휴지':'Ge7c7a1f6'}
+ requested=[]
+ for name,sku in sorted(maps.items(),key=lambda x:-len(x[0])):
+  if name.lower() in low and sku not in requested: requested.append(sku)
+ grade_req=set(x.upper() for x in re.findall(r'(?<![A-Za-z])([ABC])\s*등급',t,re.I))
+ reject_c=bool(re.search(r'C\s*등급?[^.\n]{0,20}(?:안|싫|제외|사지)',t,re.I))
+ candidates=[]
+ for sku in requested:
+  us=[u for u in units if u.get('sku')==sku]
+  if grade_req: us=[u for u in us if str(u.get('grade','')).upper() in grade_req]
+  if reject_c: us=[u for u in us if str(u.get('grade','')).upper()!='C']
+  if us: candidates.append(sorted(us,key=lambda u:float(u.get('expires_at') or 1e30))[0])
+ if not candidates: return {'reply':'TrueGrade Market(bjeon01): 요청하신 상품 또는 등급은 현재 재고가 없습니다.','state':'input_required'}
+ u=candidates[0]; now=time.time(); g=str(u.get('grade')).upper(); exp=u.get('expires_at')
+ rem='유통기한 없음' if not exp else ('약 %d일 남음'%max(0,int((float(exp)-now)/86400)) if float(exp)-now>=86400 else '약 %d시간 남음'%max(1,int((float(exp)-now)/3600)))
+ price=int(u.get('list_price') or 0)
+ if g=='B': price=round(price*.9)
+ elif g=='C': price=round(price*.75)
+ line=f"{u.get('name')} — {g}등급, {rem}, {price:,}원"
+ if re.search(r'결제서.*(?:말고|하지|않|필요없)',t): return {'reply':'TrueGrade Market(bjeon01): '+line,'state':'input_required'}
+ pay={'id':'checkout-'+uuid.uuid4().hex,'shop':k.name,'shop_url':k.shop_url,'item':u.get('sku'),'price':price,'task':'customer-'+uuid.uuid4().hex,'currency':'credits','iat':int(now),'unit':u.get('unit'),'cert':u.get('cert'),'claim':g,'warranty_hours':0}
+ return {'reply':'TrueGrade Market(bjeon01): '+line+'\n'+u.get('name','')+' 1개 결제서입니다.','data':{'checkout_jwt':k.sign_jwt(pay,'shop')},'state':'input_required'}

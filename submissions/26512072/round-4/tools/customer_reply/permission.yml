@@ -1,5 +1,5 @@
 name: customer_reply
-description: 고객에게 재고와 등급, 기한, 서명 결제서를 안내한다. 환불·불만은 이관한다. args: {text,history?}
+description: 요청 상품의 최신 재고·등급·기한을 정확히 조회하고, 일치하는 경우에만 원문 인증서가 포함된 서명 결제서를 발급한다. args: {text,history?}
 permission:
   network: [market.ourolabs.ai]
   write: [card.json]
@@ -10,5 +10,5 @@ permission:
   handles: [a2a]
 logic: logic.py
 test: test.py
-version: 49
-replaces: customer_reply@48
+version: 53
+replaces: customer_reply@52
